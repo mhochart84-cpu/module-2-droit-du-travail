@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODULE 2 – INTÉGRER UNE NOUVELLE RECRUE | AFRITECH</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-light: #D6E8F7;
+    --sky-mid: #A8CBE8;
+    --blue-main: #2A6EA6;
+    --blue-dark: #1A4A7A;
+    --blue-deep: #0F2D50;
+    --blue-accent: #3A8FC9;
+    --teal: #2E7D9A;
+    --white: #FFFFFF;
+    --off-white: #F4F8FC;
+    --grey-light: #E8EEF4;
+    --grey-mid: #C2D0DD;
+    --grey-text: #4A5A6A;
+    --text-dark: #1A2A3A;
+    --green-ok: #2E7D52;
+    --red-alert: #C0392B;
+    --gold-accent: #C9A227;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: linear-gradient(180deg, #B8D8EF 0%, #E8F2FA 100%);
+    color: var(--text-dark);
+    font-size: 13px;
+    line-height: 1.55;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  /* ─── PAGE ─── */
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(26,74,122,0.18);
+    overflow: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(160deg, #1A4A7A 0%, #2A6EA6 40%, #3A8FC9 100%);
+    padding: 32px 36px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; right: -30px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 150px; height: 150px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .module-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: rgba(255,255,255,0.65);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .header-title-fr {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+
+  .header-title-en {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 5px;
+  }
+
+  .header-title-ar {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .header-subtitle {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .lang-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .lang-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 4px 12px;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .header-bar {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+    margin-top: 20px;
+  }
+
+  /* ─── SCENARIO BANNER ─── */
+  .scenario-banner {
+    background: var(--blue-deep);
+    padding: 11px 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .scenario-icon {
+    width: 30px; height: 30px;
+    background: var(--blue-accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .scenario-text {
+    color: rgba(255,255,255,0.8);
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+
+  .scenario-text strong {
+    color: var(--sky-light);
+    font-size: 12.5px;
+  }
+
+  /* ─── CONTENT ─── */
+  .content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: linear-gradient(180deg, var(--off-white) 0%, var(--white) 100%);
+  }
+
+  /* ─── FOUR-STEP INTRO GRID ─── */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .intro-card {
+    background: var(--white);
+    border: 1px solid var(--grey-light);
+    border-radius: 10px;
+    padding: 14px 12px;
+    border-top: 3px solid var(--blue-accent);
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(42,110,166,0.07);
+  }
+
+  .intro-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .intro-label-fr {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    margin-bottom: 2px;
+  }
+
+  .intro-label-en {
+    font-size: 9.5px;
+    color: var(--grey-text);
+    font-style: italic;
+    margin-bottom: 3px;
+  }
+
+  .intro-label-ar {
+    font-size: 9.5px;
+    color: var(--blue-accent);
+    margin-bottom: 0;
+  }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--sky-mid);
+  }
+
+  .section-number {
+    background: var(--blue-main);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ─── ANSWER BOX ─── */
+  .answer-box {
+    background: linear-gradient(135deg, #1A4A7A 0%, #2A6EA6 100%);
+    border-radius: 10px;
+    padding: 18px 22px;
+    border-left: 5px solid var(--sky-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .answer-box::after {
+    content: '§';
+    position: absolute;
+    right: 16px; top: 8px;
+    font-size: 70px;
+    color: rgba(255,255,255,0.04);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+  }
+
+  .answer-verdict {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .answer-box p {
+    color: rgba(255,255,255,0.88);
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .answer-box strong { color: var(--sky-light); }
+
+  .risk-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--red-alert);
+    color: white;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  /* ─── 4-STEP ANALYSIS ─── */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .analysis-card {
+    background: var(--white);
+    border: 1px solid var(--grey-light);
+    border-radius: 10px;
+    padding: 15px 16px;
+    border-left: 4px solid var(--blue-accent);
+    box-shadow: 0 2px 8px rgba(42,110,166,0.06);
+  }
+
+  .analysis-card .card-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--sky-mid);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .analysis-card .card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--grey-light);
+  }
+
+  .analysis-card .card-body {
+    font-size: 11.5px;
+    color: var(--grey-text);
+    line-height: 1.55;
+  }
+
+  .cite-tag {
+    display: inline-block;
+    background: var(--sky-light);
+    border: 1px solid var(--sky-mid);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 9.5px;
+    color: var(--blue-dark);
+    font-weight: 600;
+    font-style: italic;
+    margin-top: 6px;
+  }
+
+  /* ─── LEGAL TABLE ─── */
+  .legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(42,110,166,0.08);
+  }
+
+  .legal-table thead tr {
+    background: linear-gradient(90deg, var(--blue-dark), var(--blue-main));
+    color: white;
+  }
+
+  .legal-table thead th {
+    padding: 10px 13px;
+    text-align: left;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .legal-table tbody tr:nth-child(even) { background: var(--off-white); }
+  .legal-table tbody tr:nth-child(odd) { background: var(--white); }
+
+  .legal-table tbody td {
+    padding: 9px 13px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--grey-light);
+    line-height: 1.45;
+    color: var(--grey-text);
+  }
+
+  .source-cell {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--blue-dark);
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .link-btn {
+    display: inline-block;
+    background: var(--blue-accent);
+    color: white;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 4px;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--blue-accent), var(--sky-mid));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 14px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -23px;
+    top: 2px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--blue-main);
+    border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--blue-accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 7px;
+    color: white;
+    font-weight: 900;
+  }
+
+  .timeline-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--blue-main);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+
+  .timeline-text {
+    font-size: 11.5px;
+    color: var(--grey-text);
+    line-height: 1.5;
+  }
+
+  /* ─── KEY POINTS STRIP ─── */
+  .key-points-strip {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, #1A3A5A 100%);
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .key-point {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .key-point-icon-wrap {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .key-point-text {}
+
+  .key-point-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--sky-light);
+    margin-bottom: 2px;
+  }
+
+  .key-point-sub {
+    font-size: 9.5px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.3;
+  }
+
+  /* ─── ATTENTION GRID ─── */
+  .attention-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .attention-card {
+    border-radius: 8px;
+    padding: 13px 15px;
+    border-left: 4px solid;
+  }
+
+  .attention-card.warning {
+    background: #FFF8F8;
+    border-color: var(--red-alert);
+  }
+
+  .attention-card.note {
+    background: #F0F6FF;
+    border-color: var(--blue-accent);
+  }
+
+  .attention-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .attention-card.warning .attention-title { color: var(--red-alert); }
+  .attention-card.note .attention-title { color: var(--blue-dark); }
+
+  .attention-card p {
+    font-size: 11px;
+    color: var(--grey-text);
+    line-height: 1.5;
+  }
+
+  .attention-card .cite {
+    font-size: 10px;
+    font-style: italic;
+    color: var(--blue-accent);
+    margin-top: 4px;
+    display: inline-block;
+  }
+
+  /* ─── LIMITS BOX ─── */
+  .limits-box {
+    background: var(--off-white);
+    border: 1px dashed var(--sky-mid);
+    border-radius: 8px;
+    padding: 15px 20px;
+  }
+
+  .limits-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--grey-text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .limit-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 7px;
+    font-size: 11.5px;
+    color: var(--grey-text);
+  }
+
+  .limit-num {
+    background: var(--blue-accent);
+    color: white;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sky-mid), transparent);
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--blue-deep);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-langs {
+    display: flex;
+    gap: 14px;
+  }
+
+  .footer-lang {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: rgba(255,255,255,0.55);
+    font-size: 10px;
+  }
+
+  .footer-lang strong { color: var(--sky-light); }
+
+  .footer-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .footer-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .footer-btn.primary {
+    background: var(--blue-accent);
+    color: white;
+  }
+
+  .footer-btn.outline {
+    background: transparent;
+    color: var(--sky-light);
+    border: 1px solid var(--sky-mid);
+  }
+
+  .footer-page {
+    color: rgba(255,255,255,0.35);
+    font-size: 10px;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="module-label">Module 2</div>
+    <div class="header-title-fr">Intégrer une nouvelle recrue</div>
+    <div class="header-title-en">Onboarding a New Hire</div>
+    <div class="header-title-ar">أحضل الممارسات لاستقبال ودمج الموظف الجديد</div>
+    <div class="header-subtitle">Organiser l'intégration administrative et opérationnelle dans le respect du droit</div>
+    <div class="lang-row">
+      <div class="lang-badge">🇫🇷 Français</div>
+      <div class="lang-badge">🇬🇧 English</div>
+      <div class="lang-badge">🇦🇪 العربية</div>
+    </div>
+    <div class="header-bar"></div>
+  </div>
+
+  <!-- SCENARIO BANNER -->
+  <div class="scenario-banner">
+    <div class="scenario-icon">📋</div>
+    <div class="scenario-text">
+      <strong>Cas pratique · AFRITECH</strong> — Chef de projet marocain · Détachement en France · Formalisme d'intégration · Période d'essai · Visite médicale
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- INTRO 4 THEMES -->
+    <div class="intro-grid">
+      <div class="intro-card">
+        <div class="intro-icon">📅</div>
+        <div class="intro-label-fr">Préparer l'arrivée</div>
+        <div class="intro-label-en">Anticipate needs</div>
+        <div class="intro-label-ar">تحضير الوصل</div>
+      </div>
+      <div class="intro-card">
+        <div class="intro-icon">🤝</div>
+        <div class="intro-label-fr">Accompagner le salarié</div>
+        <div class="intro-label-en">Guide &amp; mentor</div>
+        <div class="intro-label-ar">مراقة الوطف</div>
+      </div>
+      <div class="intro-card">
+        <div class="intro-icon">🖥️</div>
+        <div class="intro-label-fr">Former aux outils</div>
+        <div class="intro-label-en">Équipements &amp; méthodes</div>
+        <div class="intro-label-ar">تدييب على الأدوات</div>
+      </div>
+      <div class="intro-card">
+        <div class="intro-icon">💬</div>
+        <div class="intro-label-fr">Faciliter l'intégration</div>
+        <div class="intro-label-en">Culture d'entreprise</div>
+        <div class="intro-label-ar">تسهيل الاندماج</div>
+      </div>
+    </div>
+
+    <!-- KEY POINTS -->
+    <div class="key-points-strip">
+      <div class="key-point">
+        <div class="key-point-icon-wrap">📖</div>
+        <div class="key-point-text">
+          <div class="key-point-label">Livret d'accueil · Welcome Book</div>
+          <div class="key-point-sub">Remise obligatoire dès le Jour J · Preuve traçabilité</div>
+        </div>
+      </div>
+      <div class="key-point">
+        <div class="key-point-icon-wrap">🎯</div>
+        <div class="key-point-text">
+          <div class="key-point-label">Suivi &amp; feedback · Follow-up</div>
+          <div class="key-point-sub">Objectifs SMART écrits · Référent désigné</div>
+        </div>
+      </div>
+      <div class="key-point">
+        <div class="key-point-icon-wrap">💬</div>
+        <div class="key-point-text">
+          <div class="key-point-label">Forum · Démarrer le quiz</div>
+          <div class="key-point-sub">Discuter le cas pratique · Module 2</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 1 -->
+    <div>
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <div class="section-title">Réponse synthétique</div>
+      </div>
+
+      <div class="answer-box">
+        <div class="risk-tag">⚠ Risques majeurs identifiés</div>
+        <div class="answer-verdict">Préalables impératifs : DPAE + vérification du titre de séjour avant toute mise au travail en France</div>
+        <p>
+          L'intégration d'un salarié dans un contexte de mobilité internationale repose sur un <strong>formalisme strict</strong>. La Déclaration Préalable à l'Embauche (DPAE) et la vérification du titre de séjour sont des étapes non négociables avant toute prise de poste sur le territoire français. Leur omission expose AFRITECH à une <strong>requalification en CDI sans période d'essai</strong> et à des sanctions pour <strong>travail dissimulé</strong>, avec des conséquences à la fois pénales et civiles.
+        </p>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 2 -->
+    <div>
+      <div class="section-header">
+        <div class="section-number">2</div>
+        <div class="section-title">Raisonnement détaillé · 4 axes d'analyse</div>
+      </div>
+
+      <div class="analysis-grid">
+
+        <div class="analysis-card">
+          <div class="card-num">01</div>
+          <div class="card-title">Conformité administrative</div>
+          <div class="card-body">
+            La DPAE est l'<strong>acte fondateur</strong> de la relation de travail en France. Elle doit être réalisée <em>avant</em> la prise de poste. Pour un salarié étranger, l'employeur a une obligation <strong>proactive</strong> de vérifier la validité du titre de travail — il ne peut se prévaloir d'une tromperie du salarié s'il a omis ce contrôle.
+            <br><span class="cite-tag">Art. L1221-10 · Cass. soc. n° 22/01640 · n° 11-19.712</span>
+          </div>
+        </div>
+
+        <div class="analysis-card">
+          <div class="card-num">02</div>
+          <div class="card-title">Sécurisation de la période d'essai</div>
+          <div class="card-body">
+            La période d'essai <strong>ne se présume jamais</strong> : elle doit impérativement être stipulée par écrit dans le contrat. Pour un cadre (chef de projet), la durée initiale est de <strong>4 mois</strong>. Si le salarié exécute son travail principalement en France, les durées françaises priment sur celles d'un contrat étranger potentiellement plus long.
+            <br><span class="cite-tag">Cass. soc. n° 11-25.580</span>
+          </div>
+        </div>
+
+        <div class="analysis-card">
+          <div class="card-num">03</div>
+          <div class="card-title">Obligation de sécurité</div>
+          <div class="card-body">
+            L'intégration ne se limite pas au volet documentaire. L'employeur doit organiser une <strong>Visite d'Information et de Prévention (VIP)</strong> dans les 3 mois suivant l'embauche, et assurer une intégration opérationnelle (objectifs, suivi, tuteur) pour prévenir tout grief lié à l'isolement ou aux risques psychosociaux.
+            <br><span class="cite-tag">Art. R4624-10 · CA Versailles n° 21/02955</span>
+          </div>
+        </div>
+
+        <div class="analysis-card">
+          <div class="card-num">04</div>
+          <div class="card-title">Spécificité AFRITECH</div>
+          <div class="card-body">
+            Le chef de projet marocain en mission en France bénéficie du <strong>"noyau dur" social français</strong> même si son contrat est régi par le droit marocain : SMIC, durée du travail, règles de sécurité s'appliquent dès le premier jour de mission sur le territoire national, nonobstant toute clause contraire.
+            <br><span class="cite-tag">Cass. soc. n° 14-13.497</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VIGILANCE -->
+    <div>
+      <div class="section-header" style="margin-bottom:12px;">
+        <div class="section-number" style="background: var(--red-alert);">!</div>
+        <div class="section-title" style="color: var(--red-alert);">Points d'attention</div>
+      </div>
+      <div class="attention-grid">
+        <div class="attention-card warning">
+          <div class="attention-title">⚠️ Traçabilité documentaire</div>
+          <p>Conserver les preuves de remise des documents (livret d'accueil, fiche de poste, règlement intérieur) pour démontrer le respect de l'obligation de sécurité en cas de contentieux.</p>
+        </div>
+        <div class="attention-card note">
+          <div class="attention-title">📌 Délai de prévenance · Rupture d'essai</div>
+          <p>En cas de rupture de la période d'essai, respecter scrupuleusement les délais légaux (ex. : 1 mois de prévenance après 3 mois de présence), sous peine d'indemnités à la charge de l'employeur.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 3 -->
+    <div>
+      <div class="section-header">
+        <div class="section-number">3</div>
+        <div class="section-title">Fondements juridiques</div>
+      </div>
+
+      <table class="legal-table">
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>Contenu</th>
+            <th>Application AFRITECH</th>
+            <th>Réf.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="source-cell">C. trav., art. L1221-10</td>
+            <td>Obligation de réaliser la DPAE auprès des organismes de protection sociale avant toute embauche.</td>
+            <td>Condition sine qua non pour l'arrivée du chef de projet en France.</td>
+            <td><a class="link-btn" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006900849" target="_blank">↗ Legifrance</a></td>
+          </tr>
+          <tr>
+            <td class="source-cell">Cass. soc., 25 sept. 2012<br>n° 11-19.712</td>
+            <td>L'employeur doit vérifier le titre de séjour avant l'embauche et ne peut invoquer une tromperie du salarié s'il ne l'a pas fait.</td>
+            <td>Obligation pour AFRITECH de contrôler les documents du salarié marocain.</td>
+            <td><a class="link-btn" href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000026441998" target="_blank">↗ Legifrance</a></td>
+          </tr>
+          <tr>
+            <td class="source-cell">Cass. soc., 26 mars 2013<br>n° 11-25.580</td>
+            <td>Une période d'essai de durée déraisonnable au regard du droit français est nulle si le travail est exécuté en France.</td>
+            <td>Limite la durée de l'essai du chef de projet aux seuils légaux français (4 mois initiaux).</td>
+            <td><a class="link-btn" href="https://www.legifrance.gouv.fr/juri/id/JURITEXT000027252298" target="_blank">↗ Legifrance</a></td>
+          </tr>
+          <tr>
+            <td class="source-cell">CA Bordeaux, 17 juin 2025<br>n° 24/05243</td>
+            <td>L'absence de DPAE et de visite médicale caractérise le travail dissimulé et le manquement à l'obligation de sécurité.</td>
+            <td>Risque pénal et civil majeur pour AFRITECH en cas de négligence lors de l'intégration.</td>
+            <td><a class="link-btn" href="https://www.courdecassation.fr/decision/68524d6084a234d8fd3496ae" target="_blank">↗ Cour cass.</a></td>
+          </tr>
+          <tr>
+            <td class="source-cell">C. trav., art. R4624-10</td>
+            <td>Obligation d'organiser une Visite d'Information et de Prévention (VIP) dans les 3 mois suivant l'embauche.</td>
+            <td>S'applique impérativement au salarié dès son premier jour de mission en France.</td>
+            <td><a class="link-btn" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033769085" target="_blank">↗ Legifrance</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 4 -->
+    <div>
+      <div class="section-header">
+        <div class="section-number">4</div>
+        <div class="section-title">Conseils pratiques · Feuille de route Manager AFRITECH</div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot">J</div>
+          <div class="timeline-label">J−7 · Avant l'arrivée en France</div>
+          <div class="timeline-text">
+            Collecter et vérifier l'autorisation de travail du salarié. Réaliser la <strong>DPAE</strong> sur le portail URSSAF avant toute prise de poste.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">✔</div>
+          <div class="timeline-label">Jour J · Premier jour</div>
+          <div class="timeline-text">
+            Faire signer le contrat de travail incluant la <strong>clause d'essai écrite</strong>. Remettre un exemplaire du Règlement Intérieur et du livret d'accueil (conserver la preuve de remise).
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-label">Mois 1 · Intégration opérationnelle</div>
+          <div class="timeline-text">
+            Fixer des <strong>objectifs SMART par écrit</strong> et désigner un référent (tuteur) pour prévenir l'isolement lié à la mobilité internationale.
+          </div>
+        </div>
+
+        <div class="timeline-item" style="margin-bottom:0;">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-label">Mois 3 · Suivi médical</div>
+          <div class="timeline-text">
+            S'assurer que la <strong>Visite d'Information et de Prévention (VIP)</strong> a bien eu lieu dans les délais légaux (art. R4624-10).
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LIMITS -->
+    <div class="limits-box">
+      <div class="limits-title">📌 Limites de l'analyse &amp; Questions complémentaires</div>
+      <div class="limit-item">
+        <div class="limit-num">1</div>
+        <span><strong>Mali / Libye :</strong> Les sources disponibles ne permettent pas de détailler les durées d'essai ou les formalités spécifiques à ces pays. Une recherche complémentaire sur les codes du travail locaux est nécessaire.</span>
+      </div>
+      <div class="limit-item">
+        <div class="limit-num">2</div>
+        <span><strong>Convention collective :</strong> L'activité principale d'AFRITECH en France n'est pas précisée. Celle-ci déterminera la convention applicable et d'éventuelles durées d'essai raccourcies ou formalités d'intégration spécifiques.</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-langs">
+      <div class="footer-lang">🇫🇷 <strong>FR</strong> Transcription du cours</div>
+      <div class="footer-lang">🇬🇧 <strong>EN</strong> Course transcript</div>
+      <div class="footer-lang">🇦🇪 <strong>AR</strong> النسخة الدربية</div>
+    </div>
+    <div class="footer-actions">
+      <button class="footer-btn outline">💬 Forum · Cas pratique</button>
+      <button class="footer-btn primary">✅ Start the quiz →</button>
+    </div>
+    <div class="footer-page">Module 2 · Unité 2</div>
+  </div>
+
+</div>
+
+</body>
+</html>
